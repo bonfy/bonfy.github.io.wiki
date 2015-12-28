@@ -4,8 +4,8 @@
 
 ### 安装Webpack
 
-'''cmd
+```cmd
 npm install webpack --save-dev
 npm install webpack-dev-server --save-dev
 npm install css-loader style-loader --save-dev
-'''
+```
