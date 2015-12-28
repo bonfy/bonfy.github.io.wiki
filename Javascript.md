@@ -1,6 +1,6 @@
 # Javascript
 
-|||||
+||||
 | ------------- |:-------------:| -----:|
 | javascript概述      | nodejs | ES6|
 | XX     | XX|   XX|
