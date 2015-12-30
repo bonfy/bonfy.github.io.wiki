@@ -44,7 +44,7 @@ sql.open(conn_str, function (err, conn) {
     })
 ```
 
-结果Failed,貌似只支持node 0.6.x 0.8.x 我的版本是　5.0.1
+结果Failed,貌似只支持node 0.6.x 0.8.x 我的版本是　5.0.1　执行提示我要node-gyp configure 但是node-gyp configure 由于是内网，无法下载包，报错
 
 ### 方法二　tedious
 
