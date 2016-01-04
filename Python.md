@@ -1,1 +1,1 @@
-python learning list
+[python3-cookbook](http://python3-cookbook.readthedocs.org/)
