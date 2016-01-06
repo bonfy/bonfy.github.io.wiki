@@ -7,8 +7,8 @@
 
 ## ES6
 
-[开始使用ES6](http://guoyu.me/article/1175527463678266129) - 介绍如何利用npm写ES6 代码
-[javascript概述](http://javascript.ruanyifeng.com/) - Ruanyifeng的javascript教程，值得初学者一看
+* [开始使用ES6](http://guoyu.me/article/1175527463678266129) - 介绍如何利用npm写ES6 代码
+* [javascript概述](http://javascript.ruanyifeng.com/) - Ruanyifeng的javascript教程，值得初学者一看
 
 ### 节选-Node.js篇
 
