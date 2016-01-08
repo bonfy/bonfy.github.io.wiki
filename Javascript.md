@@ -9,6 +9,7 @@
 
 * [开始使用ES6](http://guoyu.me/article/1175527463678266129) - 介绍如何利用npm写ES6 代码
 * [javascript概述](http://javascript.ruanyifeng.com/) - Ruanyifeng的javascript教程，值得初学者一看
+* [async](http://www.ruanyifeng.com/blog/2015/05/async.html) - 关于异步的说明
 
 ### 节选-Node.js篇
 
