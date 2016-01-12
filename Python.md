@@ -1,9 +1,13 @@
 # 人生苦短，我用Python！
 
-## python3-cookbook [地址](http://python3-cookbook.readthedocs.org/) 
-本书是一本非常前沿的参考书。书中所有代码都是在Python3.3版本下面编写和测试的， 并没有考虑之前老版本的兼容性，也没有标注旧版本下的解决方案。
+## 书籍列表
+* [python3-cookbook](http://python3-cookbook.readthedocs.org/) - 本书是一本非常前沿的参考书。书中所有代码都是在Python3.3版本下面编写和测试的， 并没有考虑之前老版本的兼容性，也没有标注旧版本下的解决方案。
+* [python-tips](http://book.pythontips.com/en/latest/index.html) - Python Tips
+* [Unicode详解](http://farmdev.com/talks/unicode/) - Unicode In python [Souce](https://github.com/kumar303/unicode-in-python)
 
-### 12.1 启动与停止线程
+## 使用案例
+
+### 启动与停止线程
 
 threading 库可以在单独的线程中执行任何的在 Python 中可以调用的对象。你可以创建一个 
 
