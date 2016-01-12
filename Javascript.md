@@ -11,6 +11,14 @@
 * [javascript概述](http://javascript.ruanyifeng.com/) - Ruanyifeng的javascript教程，值得初学者一看
 * [async](http://www.ruanyifeng.com/blog/2015/05/async.html) - 关于异步的说明
 
+## Web Framework
+
+* [N-club开发说明](http://nswbmw.github.io/N-club/index.html) - 学习Koa的实战教程
+
+## 数据库连接
+
+* [Mongoose基础](https://cnodejs.org/topic/504b4924e2b84515770103dd) - Mongoose学习参考文档
+
 ### 节选-Node.js篇
 
 Node是单线程运行环境，一旦抛出的异常没有被捕获，就会引起整个进程的崩溃。所以，Node的异常处理对于保证系统的稳定运行非常重要。
