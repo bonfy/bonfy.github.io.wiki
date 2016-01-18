@@ -9,7 +9,7 @@ $.post('/url',{title:'xxx'},function (data){
 console.log('发送Ajax结束');
 ```
 
-"收到响应"是在"发送Ajax结束"之后输出的。　异步调用中对于结果值得捕获是符合"don't call me,I will call you"的原则的，这也是注重结果，不关心过程的一种表现。
+"收到响应"是在"发送Ajax结束"之后输出的。　异步调用中对于结果值得捕获是符合**don't call me,I will call you**的原则的，这也是注重结果，不关心过程的一种表现。
 
 ```javascript
 fs.readFile('/path1', function (err, file) {
@@ -53,7 +53,7 @@ Node采用了与Web Workers相同的思路来解决单线程中大计算量的�
 
 ### CommonJS
 
-CommonJS规范为Javascript制定了一个美好的愿景——希望Javascript能在任何地方运行
+**CommonJS规范为Javascript制定了一个美好的愿景——希望Javascript能在任何地方运行**
 
 * 模块引用
 ```Javascript
@@ -79,6 +79,7 @@ exports.add = function () {
 ### Node的模块实现
 
 Node引入模块，经历下面3个步骤：
+
 1. 路径分析
 2. 文件定位
 3. 编译执行
@@ -141,7 +142,7 @@ var change = function (a)
 
 ### C/C++扩展模块
 
-.node 文件其实质在 Windows平台为.dll,在*nix平台为.so,所以由windows平台下面编译的.node文件是无法直接在*nix平台下运行的，需要重新在新的平台下编译成正确的.node文件
+.node 文件其实质在 Windows平台为.dll,在\*nix平台为.so,所以由windows平台下面编译的.node文件是无法直接在\*nix平台下运行的，需要重新在新的平台下编译成正确的.node文件
 
 
 ### npm从本地安装
@@ -194,7 +195,8 @@ Node的解决方案：
 阻塞I/O 阻塞调用-> 等待数据 -> 返回数据
 非阻塞I/O 非阻塞调用 -> 立即返回 继续处理请求数据
 
-非阻塞I/O存在一定问题，由于完整的I/O并没有完成，立即返回的并不是业务需求的数据，而仅仅是当前调用的状态。为了获取数据，还必须重复调用I/O来确认是否完成，这种方式叫做 “轮询”
+非阻塞I/O存在一定问题，由于完整的I/O并没有完成，立即返回的并不是业务需求的数据，而仅仅是当前调用的状态。为了获取数据，还必须重复调用I/O来确认是否完成，这种方式叫做 **轮询**
+
 轮询会让CPU不断判断处理状态，造成CPU资源浪费。
 
 理想非阻塞I/O 非阻塞调用-> 立即返回 -> 其他操作 -> 返回数据（事件，信号） ->执行回调
