@@ -1,6 +1,6 @@
 # 深入浅出Node.js　阅读笔记
 
-## Node简介
+## 第一章 Node简介
 ### 异步IO
 ```javascript
 $.post('/url',{title:'xxx'},function (data){
@@ -337,3 +337,4 @@ _.after = function(times, func) {
 
 
 ## 第五章 内存控制
+
