@@ -56,12 +56,12 @@ Node采用了与Web Workers相同的思路来解决单线程中大计算量的�
 **CommonJS规范为Javascript制定了一个美好的愿景——希望Javascript能在任何地方运行**
 
 * 模块引用
-```Javascript
+```javascript
 var math = require('math');
 ```
 
 * 模块定义
-```Javascript
+```javascript
 exports.add = function () {
   var sum = 0,
     i = 0,
@@ -102,7 +102,7 @@ reqire()在分析标识的过程中，文件扩展名 会按 .js、.json、.node
 
 ### 模块定义
 
-```Javascript
+```javascript
 function Module(id, parent) {
   this.id = id;
   this.exports = {};
@@ -127,7 +127,7 @@ function Module(id, parent) {
 ### module.exports
 
 exports对象是通过形参的方式传入的，直接赋值形参会改变形参的引用，但并不能改变作用域外的值。
-```Javascript
+```javascript
 var change = function (a) 
   {  
     a = 100;  
@@ -158,7 +158,7 @@ npm install <folder>
 ### AMD & CMD
 
 * [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD)
-```Javascript
+```javascript
 define(['dep1', 'dep2'], function (dep1, dep2) {
 return function () {};
 });
@@ -166,13 +166,13 @@ return function () {};
 
 * CMD
 玉伯提出
-```Javascript
+```javascript
 define(function(require, exports, module) {
 // The module code goes here
 });
 ```
 
-## 第三章 
+## 第三章 异步I/O
 
 ### 资源分配
 
@@ -200,3 +200,81 @@ Node的解决方案：
 轮询会让CPU不断判断处理状态，造成CPU资源浪费。
 
 理想非阻塞I/O 非阻塞调用-> 立即返回 -> 其他操作 -> 返回数据（事件，信号） ->执行回调
+
+(非异步)回调函数：
+```javascript
+var forEach = function (list, callback) {
+  for (var i = 0; i < list.length; i++) {
+    callback(list[i], i, list);
+  }
+};
+```
+
+异步I/O关键词： 单线程、事件循环、观察者、I/O线程池
+
+Javascript是单线程的，Node是多线程的（线程池）
+
+### 非I/O的异步API
+
+* setTimeout()
+* setInterval()
+* setImmeidate()
+* process.nextTick()
+
+### 高性能服务器
+
+* 同步式 
+* 每进程/每请求 不具备扩展性，资源不够
+* 每线程/每请求 Apache，每个线程占用一定资源，大并发到来时可能内存用光，服务器缓慢
+* Node类似的事件驱动的方式处理请求 Nginx(纯C编写) - 无需为每个请求创建额外线程，省掉了创建和销毁线程的开销，同时操作系统在调度任务时线程少，上下文切换代价低。
+
+
+## 第四章 异步编程
+
+> 异步I/O 在应用层不流行的原因：异步编程在流程控制中，业务表达并不太适合自然语言的线性思维习惯。
+
+### 函数式编程
+
+#### 高阶函数 
+
+> 可以将函数作为参数，或是将函数作为返回值的函数
+
+```javascript
+function foo(x) {
+  return function () {
+    return x;
+  };
+}
+```
+> 高阶函数比普通函数灵活的多
+> 除了通常意义的函数调用返回，还形成了 后续传递（Continuation Passing Style）风格的结果接受方式，而非单一返回值方式。后续传递风格的程序**将函数业务重点从返回值移到了回调函数中**
+```javascript
+function foo(x, bar) {
+  return bar(x);
+}
+```
+
+例如 数组的sort 就是高阶函数：
+```javascript
+
+var points = [40, 100, 1, 5, 25, 10];
+points.sort(function(a, b) {
+  return a - b;
+});
+
+// [ 1, 5, 10, 25, 40, 100 ]
+```
+
+
+> 在自定义事件实例中，通过相同的事件注册不同的回调函数，可以灵活的处理业务逻辑
+
+```javascript
+var emitter = new events.EventEmitter();
+emitter.on('event_foo', function () {
+  // TODO
+});
+```
+
+
+#### 偏函数
+ 
