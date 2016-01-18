@@ -248,6 +248,7 @@ function foo(x) {
 ```
 > 高阶函数比普通函数灵活的多
 > 除了通常意义的函数调用返回，还形成了 后续传递（Continuation Passing Style）风格的结果接受方式，而非单一返回值方式。后续传递风格的程序**将函数业务重点从返回值移到了回调函数中**
+
 ```javascript
 function foo(x, bar) {
   return bar(x);
