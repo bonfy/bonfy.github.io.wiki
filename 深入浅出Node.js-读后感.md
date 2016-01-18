@@ -278,4 +278,30 @@ emitter.on('event_foo', function () {
 
 
 #### 偏函数
- 
+
+> 偏函数用法是指　创建一个函数，该函数的一部分参数或者变量已经预置
+
+```javascript
+var isType = function (type) {
+  return function (obj) {
+    return toString.call(obj) == '[object ' + type + ']';
+  };
+};
+
+var isString = isType('String');
+var isFunction = isType('Function');
+```
+
+这样就避免去创建一些相似的函数，避免出现过多冗余代码。我们通过 isType()函数设定type的值 返回新的函数
+
+Underscore after() :
+
+```javascript
+
+_.after = function(times, func) {
+  if (times <= 0) return func();
+  return function() {
+    if (--times < 1) { return func.apply(this, arguments); }
+  };
+};
+```
