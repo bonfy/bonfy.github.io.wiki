@@ -338,4 +338,105 @@ _.after = function(times, func) {
 
 
 
+
 ## 第五章 内存控制
+
+* 与java一样，由垃圾回收机制自动管理内存
+* V8内存限制（64位 1.4 GB 32位 0.7GB） 单个Node进程最多使用上面的值 即使你的内存为32G
+* V8垃圾回收策略主要基于分代式垃圾回收机制 - 新生代 老生代
+
+查看垃圾回收日志
+ ```cmd
+ node --trace_gc -e "var a = [];for (var i = 0; i < 1000000; i++) a.push(new Array(100));" > gc.log
+
+ [2489] 19 ms: Scavenge 1.9 (34.0) -> 1.8 (35.0) MB, 1 ms [Runtime::PerformGC].
+...
+[2489] 36 ms: Mark-sweep 9.1 (40.0) -> 9.0 (44.0) MB, 10 ms [Runtime::PerformGC] [promotion limit
+reached].
+...
+[2489] Limited new space size due to high promotion rate: 1 MB
+...
+[2489] Increasing marking speed to 3 due to high promotion rate
+...
+[2489] 107 ms: Mark-sweep 38.4 (73.0) -> 38.0 (74.0) MB, 3 ms (+ 23 ms in 63 steps since start
+of marking, biggest step 0.284180 ms) [Runtime::PerformGC] [promotion limit reached].
+...
+[2489] 188 ms: Mark-sweep 63.8 (100.0) -> 63.4 (100.0) MB, 45 ms [Runtime::PerformGC] [GC in old
+space requested].
+...
+[2489] 395 ms: Scavenge 182.9 (220.3) -> 182.9 (221.3) MB, 1 ms (+ 2 ms in 7 steps since last GC)
+[Runtime::PerformGC] [incremental marking delaying mark-sweep].
+ ```
+
+* 闭包 
+
+闭包是javascript的高级特性，利用它可以产生很多巧妙的效果。它的问题在于一旦有变量引用这个中间函数，这个中间函数将不会被释放，同时它的作用域也不会被释放，作用域中产生的内存不会被释放，除非不再有引用，才会逐步释放。
+
+* 无法立即回收的有 全局变量 和 闭包
+
+
+### 内存指标
+
+查看内存
+
+> process.memoryUsage()、os中的totalmem()、freemem()
+
+```javascript
+var showMem = function () {
+  var mem = process.memoryUsage();
+  var format = function (bytes) {
+    return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+  };
+  console.log('Process: heapTotal ' + format(mem.heapTotal) +
+  ' heapUsed ' + format(mem.heapUsed) + ' rss ' + format(mem.rss));
+  console.log('-----------------------------------------------------------');
+};
+
+var useMem = function () {
+  var size = 20 * 1024 * 1024;
+  var arr = new Array(size);
+  for (var i = 0; i < size; i++) {
+    arr[i] = 0;
+  }
+  return arr;
+};
+
+var total = [];
+for (var j = 0; j < 15; j++) {
+  showMem();
+  total.push(useMem());
+}
+
+showMem();
+```
+如果将上述代码的Array 改成 buffer,就不会溢出。原因是 Buffer对象不同于其它对象，不经过V8的内存分配机制，也不会有堆内存大小限制
+
+
+### 内存泄漏
+
+* 缓存 
+
+解决办法： 
+
+* 采用进程外缓存，进程自身不存储状态 
+  * [Redis](https://github.com/mranney/node_redis) 
+  * [Memcached](https://github.com/3rd-Eden/node-memcached)
+
+* 队列消费不及时 
+  * 超时模式：超时报警，响应超时错误
+  * 拒绝模式：当队列拥塞，新来的调用直接响应拥塞错误
+
+* 作用域未释放
+  * 内存排查 node-heapdump，node-memwatch
+
+
+### 大内存使用
+
+Stream pipe
+
+```javascript
+var reader = fs.createReadStream('in.txt');
+var writer = fs.createWriteStream('out.txt');
+reader.pipe(writer);
+```
+
