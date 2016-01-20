@@ -226,7 +226,7 @@ delete(rating, "C")  // 删除key为C的元素
 
 类似class, 匿名字段
 
-```
+```go
 package main
 import "fmt"
 
@@ -281,7 +281,8 @@ ReceiverType 是指针 与 不是 指针的区别
 
 ### interface
 
-```gopackage main
+```go
+package main
 import "fmt"
 
 type Human struct {
