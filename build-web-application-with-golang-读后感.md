@@ -378,4 +378,192 @@ Go语言里面有一个语法，可以直接判断是否是该类型的变量：
 * switch
 这里有一点需要强调的是：element.(type)语法不能在switch外的任何逻辑里面使用，如果你要在switch外面判断一个类型就使用comma-ok。
 
+
+#### 反射
+
+reflect
+```go
+package main
+
+import "fmt"
+import "reflect"
+
+func main() {
+	var x float64 = 3.4
+	v := reflect.ValueOf(x)
+	fmt.Println("type:", v.Type())
+	fmt.Println("kind is float64:", v.Kind() == reflect.Float64)
+	fmt.Println("value:", v.Float())
+}
+
+```
+
+
+### 并发
+
+> 有人把Go比作21世纪的C语言，第一是因为Go语言设计简单，第二，21世纪最重要的就是并行程序设计，而Go从语言层面就支持了并行。
+
+#### goroutine
+
+> oroutine是Go并行设计的核心。goroutine说到底其实就是线程，但是它比线程更小，十几个goroutine可能体现在底层就是五六个线程，Go语言内部帮你实现了这些goroutine之间的内存共享。执行goroutine只需极少的栈内存(大概是4~5KB)，当然会根据相应的数据伸缩。也正因为如此，可同时运行成千上万个并发任务。goroutine比thread更易用、更高效、更轻便。
+
+```go
+//go hello(a, b, c)
+
+package main
+
+import (
+    "fmt"
+    "runtime"
+)
+
+func say(s string) {
+    for i := 0; i < 5; i++ {
+        runtime.Gosched()
+        fmt.Println(s)
+    }
+}
+
+func main() {
+    go say("world") //开一个新的Goroutines执行
+    say("hello") //当前Goroutines执行
+}
+
+// 以上程序执行后将输出：
+// hello
+// world
+// hello
+// world
+// hello
+// world
+// hello
+// world
+// hello
+
+```
+我们可以看到go关键字很方便的就实现了并发编程。 上面的多个goroutine运行在同一个进程里面，共享内存数据，不过设计上我们要遵循：不要通过共享来通信，而要通过通信来共享。
+> runtime.Gosched()表示让CPU把时间片让给别人,下次某个时候继续恢复执行该goroutine。
+
+默认情况下，调度器仅使用单线程，也就是说只实现了并发。想要发挥多核处理器的并行，需要在我们的程序中显式调用 runtime.GOMAXPROCS(n) 告诉调度器同时使用多个线程。GOMAXPROCS 设置了同时运行逻辑代码的系统线程的最大数量，并返回之前的设置。如果n < 1，不会改变当前设置。以后Go的新版本中调度得到改进后，这将被移除。这里有一篇Rob介绍的关于并发和并行的文章：[http://concur.rspace.googlecode.com/hg/talk/concur.html#landing-slide](http://concur.rspace.googlecode.com/hg/talk/concur.html#landing-slide)
+
+
+#### channel
+
+```go
+//必须使用make 创建channel：
+ci := make(chan int)
+cs := make(chan string)
+cf := make(chan interface{})
+
+//hannel通过操作符<-来接收和发送数据
+ch <- v    // 发送v到channel ch.
+v := <-ch  // 从ch中接收数据，并赋值给v
+```
+
+```go
+package main
+
+import "fmt"
+
+func sum(a []int, c chan int) {
+    total := 0
+    for _, v := range a {
+        total += v
+    }
+    c <- total  // send total to c
+}
+
+func main() {
+    a := []int{7, 2, 8, -9, 4, 0}
+
+    c := make(chan int)
+    go sum(a[:len(a)/2], c)
+    go sum(a[len(a)/2:], c)
+    x, y := <-c, <-c  // receive from c
+
+    fmt.Println(x, y, x + y)
+}
+```
+
+#### Buffered channel
+```go
+ch := make(chan type, value)
+
+value == 0 ! 无缓冲（阻塞）
+value > 0 ! 缓冲（非阻塞，直到value 个元素）
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    c := make(chan int, 2)//修改2为1就报错，修改2为3可以正常运行
+    c <- 1
+    c <- 2
+    fmt.Println(<-c)
+    fmt.Println(<-c)
+}
+    //修改为1报如下的错误:
+    //fatal error: all goroutines are asleep - deadlock!
+```
+
+### Range和Close
+
+```go
+package main
+
+import (
+    "fmt"
+)
+
+func fibonacci(n int, c chan int) {
+    x, y := 1, 1
+    for i := 0; i < n; i++ {
+        c <- x
+        x, y = y, x + y
+    }
+    close(c)
+}
+
+func main() {
+    c := make(chan int, 10)
+    go fibonacci(cap(c), c)
+    for i := range c {
+        fmt.Println(i)
+    }
+}
+```
+
+for i := range c能够不断的读取channel里面的数据，直到该channel被显式的关闭。上面代码我们看到可以显式的关闭channel，生产者通过内置函数close关闭channel。关闭channel之后就无法再发送任何数据了，在消费方可以通过语法v, ok := <-ch测试channel是否被关闭。如果ok返回false，那么说明channel已经没有任何数据并且已经被关闭。
+
+语法类似 select 类似 switch 可以设置default
+
+有时候会出现goroutine阻塞的情况，那么我们如何避免整个程序进入阻塞的情况呢？我们可以利用select来设置超时
+
+
+### runtime goroutine
+
+* Goexit
+
+退出当前执行的goroutine，但是defer函数还会继续调用
+
+* Gosched
+
+让出当前goroutine的执行权限，调度器安排其他等待的任务运行，并在下次某个时候从该位置恢复执行。
+
+* NumCPU
+
+返回 CPU 核数量
+
+* NumGoroutine
+
+返回正在执行和排队的任务总数
+
+* GOMAXPROCS
+
+用来设置可以并行计算的CPU核数的最大值，并返回之前的值。
+
+
 ## 第三章 Web基础
