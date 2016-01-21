@@ -18,4 +18,70 @@ Windows部署， SQL Server 2005/2012
 
 ### Go 链接SQL SERVER服务器
 
+#### odbc
+
+包依赖： [https://github.com/weigj/go-odbc](https://github.com/weigj/go-odbc) 
+
+```
+cd $GOPATH/src
+git clone git://github.com/weigj/go-odbc.git odbc
+cd odbc
+go install
+```
+
+```go
+
+package main
+
+import (
+	"database/sql"
+	"fmt"
+	_ "odbc/driver"
+)
+
+func main() {
+	db, err := sql.Open("odbc", "driver={sql server};server=.;uid=sa;pwd=xxx;database=Spider")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	/*stms, err := db.Prepare("INSERT INTO dbo.Test (playname, MATCH ) VALUES ( ?, ? )")
+	  _, err = stms.Exec("zk", 23)
+	  CheckError(err)*/
+	/*stmt, err := db.Prepare("delete from Test where playname=?")
+	  CheckError(err)
+
+	  res, err := stmt.Exec("zk")
+	  CheckError(err)
+
+	  affect, err := res.RowsAffected()
+	  CheckError(err)
+
+	  fmt.Println(affect)*/
+
+	/*stms, err := db.Prepare("update Test set Match=? where playname=?")
+	  _, err = stms.Exec(12, "p")
+	  CheckError(err)*/
+	rows, err := db.Query("select Name from Brand")
+	var Name string
+	for rows.Next() {
+		rows.Scan(&Name)
+		fmt.Println(Name)
+	}
+
+}
+
+func CheckError(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+```
+
+
+#### adodb
+
+
 ### Go Web Framework Beego
