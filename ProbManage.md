@@ -83,5 +83,8 @@ func CheckError(err error) {
 
 #### adodb
 
+参考 [beego\mssql](https://github.com/astaxie/beedb/blob/master/example/mssql.go)
+
+目前安装 [go-adodb](https://github.com/mattn/go-adodb) 出错： too many errors
 
 ### Go Web Framework Beego
