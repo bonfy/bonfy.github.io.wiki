@@ -87,4 +87,58 @@ func CheckError(err error) {
 
 目前安装 [go-adodb](https://github.com/mattn/go-adodb) 出错： too many errors
 
+#### xorm
+
+xorm: [https://github.com/go-xorm/xorm](https://github.com/go-xorm/xorm) 文档: [http://xorm.io/docs](http://xorm.io/docs)
+
+依赖包：
+```cmd
+go get github.com/denisenkom/go-mssqldb
+go get github.com/go-xorm/xorm
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/go-xorm/xorm"
+	_ "github.com/lunny/godbc"
+)
+
+type User struct {
+	Id   int64 `pk`
+	Name string
+}
+
+func main() {
+
+	orm, err := xorm.NewEngine("odbc", "driver={sql server};server=.;uid=sa;pwd=xxx;database=Spider")
+	if err != nil {
+		fmt.Println("connect error")
+		fmt.Println(err)
+		return
+	}
+	//defer orm.Close()
+	orm.ShowSQL = true
+
+	err = orm.CreateTables(&User{})
+	if err != nil {
+		fmt.Println("create table error")
+		fmt.Println(err)
+		return
+	}
+
+	_, err = orm.Insert(&User{1, "xlw"})
+	if err != nil {
+		fmt.Println("Insert error")
+		fmt.Println(err)
+		return
+	}
+
+}
+
+```
+
+
 ### Go Web Framework Beego
