@@ -1,0 +1,1 @@
+> [The Go Programming Language 中文版](http://golang-china.github.io/gopl-zh/index.html)
