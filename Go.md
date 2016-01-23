@@ -12,9 +12,20 @@ export 只对本次打开的 command有效
 ```cmd
 brew install go
 
-export GOPATH=$HOME/bonfy/go-workspace 
+export GOPATH=$HOME/bonfy/go-workspace
 export PATH=$PATH:$GOPATH/bin
 ```
+
+## 编辑器
+
+选用 [Atom](https://atom.io)
+
+指南 From Youtube [https://www.youtube.com/watch?v=hPC6keUUiTA](https://www.youtube.com/watch?v=hPC6keUUiTA)
+
+插件安装：
+
+* autocomplete-go
+* go-plus
 
 ## 学习资料
 
