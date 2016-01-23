@@ -1,6 +1,18 @@
 ## Go
 
+> GO主页 [https://golang.org/](https://golang.org/)
 > 背景诞生
+
+## Go安装
+
+参照 [how to write go code](https://golang.org/doc/code.html)
+export 只对本次打开的 command有效
+```cmd
+brew install go
+
+export GOPATH=$HOME/bonfy/go-workspace 
+export PATH=$PATH:$GOPATH/bin
+```
 
 ## 学习资料
 
