@@ -123,14 +123,14 @@ function Module(id, parent) {
 *  .json文件。通过fs模块同步读取文件后，用JSON.parse()解析返回结果。
 *  其余扩展名文件。它们都被当做.js文件载入。
 
-每一个编译成功的模块都会将其文件路径作为索引缓存在Module._cache对象上，以提高二次引入的性能。
+每一个编译成功的模块都会将其文件路径作为索引缓存在Module.\_cache对象上，以提高二次引入的性能。
 
 
 ### module.exports
 
 exports对象是通过形参的方式传入的，直接赋值形参会改变形参的引用，但并不能改变作用域外的值。
 ```javascript
-var change = function (a) 
+var change = function (a)
   {  
     a = 100;  
 	console.log(a); // => 100
@@ -138,7 +138,7 @@ var change = function (a)
 
   var a = 10;
   change(a);
-  console.log(a); // => 10 
+  console.log(a); // => 10
 ```
 如果要达到require引入一个类的效果，请赋值给module.exports对象。这个迂回的方案不改变形参的引用。
 
@@ -225,7 +225,7 @@ Javascript是单线程的，Node是多线程的（线程池）
 
 ### 高性能服务器
 
-* 同步式 
+* 同步式
 * 每进程/每请求 不具备扩展性，资源不够
 * 每线程/每请求 Apache，每个线程占用一定资源，大并发到来时可能内存用光，服务器缓慢
 * Node类似的事件驱动的方式处理请求 Nginx(纯C编写) - 无需为每个请求创建额外线程，省掉了创建和销毁线程的开销，同时操作系统在调度任务时线程少，上下文切换代价低。
@@ -237,7 +237,7 @@ Javascript是单线程的，Node是多线程的（线程池）
 
 ### 函数式编程
 
-#### 高阶函数 
+#### 高阶函数
 
 > 可以将函数作为参数，或是将函数作为返回值的函数
 
@@ -368,7 +368,7 @@ space requested].
 [Runtime::PerformGC] [incremental marking delaying mark-sweep].
  ```
 
-* 闭包 
+* 闭包
 
 闭包是javascript的高级特性，利用它可以产生很多巧妙的效果。它的问题在于一旦有变量引用这个中间函数，这个中间函数将不会被释放，同时它的作用域也不会被释放，作用域中产生的内存不会被释放，除非不再有引用，才会逐步释放。
 
@@ -414,15 +414,15 @@ showMem();
 
 ### 内存泄漏
 
-* 缓存 
+* 缓存
 
-解决办法： 
+解决办法：
 
-* 采用进程外缓存，进程自身不存储状态 
-  * [Redis](https://github.com/mranney/node_redis) 
+* 采用进程外缓存，进程自身不存储状态
+  * [Redis](https://github.com/mranney/node_redis)
   * [Memcached](https://github.com/3rd-Eden/node-memcached)
 
-* 队列消费不及时 
+* 队列消费不及时
   * 超时模式：超时报警，响应超时错误
   * 拒绝模式：当队列拥塞，新来的调用直接响应拥塞错误
 
@@ -439,4 +439,3 @@ var reader = fs.createReadStream('in.txt');
 var writer = fs.createWriteStream('out.txt');
 reader.pipe(writer);
 ```
-
