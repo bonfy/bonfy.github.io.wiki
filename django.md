@@ -81,3 +81,17 @@ urlpatterns = [
 ]
 
 ```
+
+#### Setup a database
+
+这里着重讲下SQL SERVER 2012 的配置
+
+> django-mssql　下载　[https://bitbucket.org/Manfre/django-mssql](https://bitbucket.org/Manfre/django-mssql)
+
+* Install SQL Server Management Studio or manually install Microsoft Data Access Components (MDAC).先安装SQL Server 2012 Management studio
+* Install django-mssql with your favorite Python package manager: pip install django-mssql
+
+本来想讲下 django与Sql Server 的结合，但是发现 django-mssql 只更新到 1.7 版本 ，支持 django 1.7 
+亲测 Django 1.9下面，会报错 ImportError: No module named 'django.db.backends.util'
+
+请先关注 [https://bitbucket.org/Manfre/django-mssql](https://bitbucket.org/Manfre/django-mssql) 再更新
