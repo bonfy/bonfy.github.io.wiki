@@ -26,3 +26,46 @@ from threading import Thread
 t = Thread(target=countdown, args=(10,))
 t.start()
 ```
+
+### Python的getattr(),setattr(),delattr(),hasattr()
+
+getattr()函数是Python自省的核心函数，具体使用大体如下：
+
+获取对象引用getattr,Getattr用于返回一个对象属性，或者方法
+
+```python
+class A:   
+    def __init__(self):   
+        self.name = 'zhangjing'  
+　　  #self.age='24'
+    def method(self):   
+        print"method print"  
+  
+Instance = A()   
+print getattr(Instance , 'name, 'not find')  #如果Instance 对象中有属性name则打印self.name的值，否则打印'not find'
+print getattr(Instance , 'age', 'not find')  #如果Instance 对象中有属性age则打印self.age的值，否则打印'not find'
+print getattr(a, 'method', 'default')   
+#如果有方法method，否则打印其地址，否则打印default   
+print getattr(a, 'method', 'default')()   
+#如果有方法method，运行函数并打印None否则打印default  
+```
+
+注：使用getattr可以轻松实现工厂模式。 
+例：一个模块支持html、text、xml等格式的打印，根据传入的formate参数的不同，调用不同的函数实现几种格式的输出
+
+```python
+import statsout   
+def output(data, format="text"):
+    output_function = getattr(statsout, "output_%s" % format)   
+    return output_function(data)  
+```
+
+setattr(x,“foobar”,123)相当于x.foobar = 123
+
+delattr(x, 'foobar')=del x.foobar
+
+hasattr用于确定一个对象是否具有某个属性。
+
+语法：
+ hasattr(object, name) -> bool
+判断object中是否有name属性，返回一个布尔值。
