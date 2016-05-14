@@ -7,6 +7,15 @@
 
 ## 使用案例
 
+
+### python3 venv
+
+```cmd
+$ python3 -m venv test
+$ source test/bin/activate
+$ deactivate
+```
+
 ### 启动与停止线程
 
 threading 库可以在单独的线程中执行任何的在 Python 中可以调用的对象。你可以创建一个 
